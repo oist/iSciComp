@@ -452,7 +452,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-a-repository">Cloning a repository</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-odes-repository">Cloning odes repository</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-branch">Your branch</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pulling-updates">Pulling updates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pushing-your-commit-to-github">Pushing your commit to GitHub</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulling-updates">Pulling updates</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -467,18 +470,18 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="collaborative-development-github">
 <h1>Collaborative Development: GitHub<a class="headerlink" href="#collaborative-development-github" title="Link to this heading">#</a></h1>
 <p><em>GitHub</em> is currently the most popular cloud service for sharing software. It is free for open software.</p>
-<p>This is a good platform for sharing programs, or in some cases text data and manuscripts, among collaborators. It is also helpful for a single-person project, for succession by a future member of your lab, for open access after publication, or for yourself after some time.</p>
+<p>GitHub is a good platform for sharing programs, or in some cases text data and manuscripts, among collaborators. It is also helpful for a single-person project, for succession by a future member of your lab, for open access after publication, or for yourself after some time.</p>
+<p>See “Hello World” in GitHub Guide for creating and working with GitHub (<a class="reference external" href="https://docs.github.com/en/get-started/using-github/hello-world">https://docs.github.com/en/get-started/using-github/hello-world</a>).</p>
 <p>These are typical steps in contributing to a project in GitHub.</p>
 <ul class="simple">
 <li><p>Join as a member of a repository.</p></li>
-<li><p>Copy the existing files and see how they work.</p></li>
+<li><p>Clone the repository to your local machine and see how they work.</p></li>
 <li><p>Make a new <em>branch</em> and add or modify the codes.</p></li>
 <li><p>After tesing locally, <em>commit</em> the new version.</p></li>
 <li><p>Open a <em>pull request</em> for other members to test your revision.</p></li>
 <li><p>Your pull request is merged into the <em>master</em> branch.</p></li>
 </ul>
 <p><img alt="from Hello World" src="https://docs.github.com/assets/cb-23923/images/help/repository/branching.png" /></p>
-<p>See “Hello World” in GitHub Guide for details (<a class="reference external" href="https://guides.github.com">https://guides.github.com</a>).</p>
 <section id="cloning-a-repository">
 <h2>Cloning a repository<a class="headerlink" href="#cloning-a-repository" title="Link to this heading">#</a></h2>
 <p>If you just use a copy of a stable software, and not going to contribute your changes, just downloading a zip file is fine.</p>
@@ -529,6 +532,7 @@ first.py     odes.py      second.py
 </div>
 </div>
 </div>
+<p><a class="reference external" href="http://odes.py">odes.py</a> implements a simle ODE simulation as the <code class="docutils literal notranslate"><span class="pre">odes</span></code> class.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>cat<span class="w"> </span>odes.py
@@ -591,10 +595,39 @@ class odes():
 </div>
 </div>
 </div>
+<p>There are two pre-installed ode files, <code class="docutils literal notranslate"><span class="pre">first.py</span></code> and <code class="docutils literal notranslate"><span class="pre">second.py</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>cat<span class="w"> </span>first.py
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span># first.py
+# first-order linear ODE
+# Dec. 2018 by Kenji Doya
+
+import numpy as np
+
+# Right-hand-side function of the ODE
+def dynamics(y, t, a):
+    &quot;&quot;&quot;first-order linear ODE: dy/dt = a[0]*y + a[1]&quot;&quot;&quot;
+    return a[0]*y + a[1]
+
+# Default parameters
+parameters = [-0.1, 0]
+
+# Default initial state
+initial_state = -1
+</pre></div>
+</div>
+</div>
+</div>
 <p>From the console you can run interactively after reading the module as:</p>
 <p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-i</span> <span class="pre">odes.py</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">sim</span> <span class="pre">=</span> <span class="pre">odesim('first')</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">sim</span> <span class="pre">=</span> <span class="pre">odes('first')</span></code></p>
 <p><code class="docutils literal notranslate"><span class="pre">sim.run()</span></code></p>
+<p>Here is how to do that from within Jupyter notebook.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">odes</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
@@ -625,6 +658,31 @@ class odes():
 </pre></div>
 </div>
 <img alt="_images/f1bbc14edc5e3ddb7ee6f96c42274e169507769ad949e1a927d2ca67c69429f0.png" src="_images/f1bbc14edc5e3ddb7ee6f96c42274e169507769ad949e1a927d2ca67c69429f0.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sim2</span> <span class="o">=</span> <span class="n">odes</span><span class="p">(</span><span class="s1">&#39;second&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Importing ODE: second
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sim2</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>t= 10.0 ; state= [ 0.52920895 -0.32397961]
+</pre></div>
+</div>
+<img alt="_images/7832e2cc9ff2abbadf2c2382bf2f9e29b1b6ea1e128dfc9e3ff1698403f5c1d3.png" src="_images/7832e2cc9ff2abbadf2c2382bf2f9e29b1b6ea1e128dfc9e3ff1698403f5c1d3.png" />
 </div>
 </div>
 </section>
@@ -680,12 +738,13 @@ class odes():
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pwd</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">ls</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;/Users/doya/OIST Dropbox/kenji doya/Python/iSciComp/odes&#39;
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Blue">__pycache__</span>/ LICENSE      README.md    vdp.py
+first.py     odes.py      second.py
 </pre></div>
 </div>
 </div>
@@ -765,18 +824,24 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>* <span class=" -Color -Color-Yellow">commit c76d3ef44edd3033e1411f3f609747ddd2362eb1 (</span><span class=" -Color -Color-Bold -Color-Bold-Cyan">HEAD</span><span class=" -Color -Color-Yellow"> -&gt; </span><span class=" -Color -Color-Bold -Color-Bold-Green">myname</span><span class=" -Color -Color-Yellow">)</span>
-<span class=" -Color -Color-Red">|</span> Author: Kenji Doya &lt;doya@oist.jp&gt;
-<span class=" -Color -Color-Red">|</span> Date:   Mon Dec 16 14:54:04 2024 +0900
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>* <span class=" -Color -Color-Yellow">commit 4a817f3982eb49bd807d3a27b3906d26152eb2d1 (</span><span class=" -Color -Color-Bold -Color-Bold-Cyan">HEAD</span><span class=" -Color -Color-Yellow"> -&gt; </span><span class=" -Color -Color-Bold -Color-Bold-Green">myname</span><span class=" -Color -Color-Yellow">)</span>
+<span class=" -Color -Color-Red">|</span> Author: Kenji Doya &lt;doya@starfishM4-4.local&gt;
+<span class=" -Color -Color-Red">|</span> Date:   Mon Dec 14 14:02:01 2026 +0900
 <span class=" -Color -Color-Red">|</span> 
 <span class=" -Color -Color-Red">|</span>     adding my model vdp.py
+<span class=" -Color -Color-Red">|</span>   
+<span class=" -Color -Color-Red">|</span> * <span class=" -Color -Color-Yellow">commit f4b280682cd2172efdcd1f2409e067415f2bfdf5 (</span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/kenji</span><span class=" -Color -Color-Yellow">)</span>
+<span class=" -Color -Color-Red">|/</span>  Author: Kenji Doya &lt;doya@starfishM4-4.local&gt;
+<span class=" -Color -Color-Red">|</span>   Date:   Mon Dec 14 12:35:25 2026 +0900
+<span class=" -Color -Color-Red">|</span>   
+<span class=" -Color -Color-Red">|</span>       adding my model vdp.py
 <span class=" -Color -Color-Red">|</span> 
-* <span class=" -Color -Color-Yellow">commit 670bad23cf98271d2017e8d9034ae3337bad3122 (</span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/main</span><span class=" -Color -Color-Yellow">, </span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/HEAD</span><span class=" -Color -Color-Yellow">, </span><span class=" -Color -Color-Bold -Color-Bold-Green">main</span><span class=" -Color -Color-Yellow">)</span>
-<span class=" -Color -Color-Red">|</span> Author: Kenji Doya &lt;doya@oist.jp&gt;
-<span class=" -Color -Color-Red">|</span> Date:   Mon Dec 16 14:28:15 2024 +0900
-<span class=" -Color -Color-Red">|</span> 
-<span class=" -Color -Color-Red">|</span>     first set of files
-<span class=" -Color -Color-Red">|</span> 
+* <span class=" -Color -Color-Yellow">commit 670bad23cf98271d2017e8d9034ae3337bad3122 (</span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/main</span><span class=" -Color -Color-Yellow">, </span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/HEAD</span><span class=" -Color -Color-Yellow">, </span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/2026</span><span class=" -Color -Color-Yellow">, </span><span class=" -Color -Color-Bold -Color-Bold-Red">origin/2024</span><span class=" -Color -Color-Yellow">, </span><span class=" -Color -Color-Bold -Color-Bold-Green">main</span><span class=" -Color -Color-Yellow">)</span>
+<span class=" -Color -Color-Green">|</span> Author: Kenji Doya &lt;doya@oist.jp&gt;
+<span class=" -Color -Color-Green">|</span> Date:   Mon Dec 16 14:28:15 2024 +0900
+<span class=" -Color -Color-Green">|</span> 
+<span class=" -Color -Color-Green">|</span>     first set of files
+<span class=" -Color -Color-Green">|</span> 
 * <span class=" -Color -Color-Yellow">commit 0c1c8b1334ffe99caf36f502b5f400a1eeb84121</span>
   Author: Kenji Doya &lt;doya@oist.jp&gt;
   Date:   Mon Dec 16 12:42:22 2024 +0900
@@ -786,30 +851,21 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 </div>
 </div>
 </div>
+</section>
+<section id="pushing-your-commit-to-github">
+<h2>Pushing your commit to GitHub<a class="headerlink" href="#pushing-your-commit-to-github" title="Link to this heading">#</a></h2>
+<p>Now you <em>push</em> your new committed status to GitHub.</p>
+<p>To to that, you need to setup your <em>personal access token (PAT)</em> or <em>SSH key</em>.</p>
 <p>Now push your branch to GitHub repository by, e.g.</p>
 <p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">myname</span></code></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>myname
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Username for &#39;https://github.com&#39;: 
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>^C
-</pre></div>
-</div>
-</div>
-</div>
+<p>You will be asked your user name and password.</p>
+<p>Instead of your password, you should input the PAT to complete your push.</p>
 <p>Check the status on GitHub:
-<a class="github reference external" href="https://github.com/oist/ComputationalMethods2022">oist/ComputationalMethods2022</a></p>
-<p>and make a pull request for the repository administrator to check your updates.</p>
+<a class="github reference external" href="https://github.com/doya-oist/odes">doya-oist/odes</a></p>
+<p>Now you can make a pull request for the repository administrator to check your updates.</p>
 <p>The administrator may reply back with a comment for revision or merge your change to the main branch.</p>
-</section>
 <section id="pulling-updates">
-<h2>Pulling updates<a class="headerlink" href="#pulling-updates" title="Link to this heading">#</a></h2>
+<h3>Pulling updates<a class="headerlink" href="#pulling-updates" title="Link to this heading">#</a></h3>
 <p>While you are working on your local code, the codes on the origial repository may be updated. You may also want to check the branches other people have created.</p>
 <p>You can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> to reflect the changes in the GitHub to your local repository.</p>
 <p>You can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span></code> to see what branches are there and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code> to try with the codes in other branches.</p>
@@ -819,10 +875,29 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>There is no tracking information for the current branch.
+Please specify which branch you want to merge with.
+See git-pull(1) for details.
+
+    git pull &lt;remote&gt; &lt;branch&gt;
+
+If you wish to set tracking information for this branch you can do so with:
+
+    git branch --set-upstream-to=origin/&lt;branch&gt; myname
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>branch
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  main
+* <span class=" -Color -Color-Green">myname</span>
 </pre></div>
 </div>
 </div>
@@ -834,6 +909,7 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 <li><p>add documentation.</p></li>
 <li><p>…</p></li>
 </ul>
+</section>
 </section>
 </section>
 
@@ -904,7 +980,10 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-a-repository">Cloning a repository</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-odes-repository">Cloning odes repository</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-branch">Your branch</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pulling-updates">Pulling updates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pushing-your-commit-to-github">Pushing your commit to GitHub</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pulling-updates">Pulling updates</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

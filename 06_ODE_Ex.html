@@ -506,7 +506,11 @@ document.write(`
 <ul class="simple">
 <li><p>Verify this by expanding <span class="math notranslate nohighlight">\(e^{At}\)</span> accordint to the definition and differentiating each term by <span class="math notranslate nohighlight">\(t\)</span>.</p></li>
 </ul>
-<p>The behavior of the matrix exponentioal <span class="math notranslate nohighlight">\(e^{At}\)</span> depends on the eivenvalues of <span class="math notranslate nohighlight">\(A\)</span>; whether the eigenvalues are real or complex, and whether the real part is positive or negative.</p>
+<p>By the eigendecomposition <span class="math notranslate nohighlight">\(A = V \Lambda V^{-1}\)</span> that we saw in Chapter 4, the matrix exponential <span class="math notranslate nohighlight">\(e^{At}\)</span> can be represented as</p>
+<div class="math notranslate nohighlight">
+\[ e^{At} = V e^{\Lambda t} V^{-1}
+    = V \mbox{diag}(e^{\lambda_1 t},...,e^{\lambda_n t}) V^{-1}. \]</div>
+<p>Thus the behavior of the solution depends on the eivenvalues of <span class="math notranslate nohighlight">\(A\)</span>; whether the eigenvalues are real or complex, and whether the real part is positive or negative.</p>
 <p>Let us visualize solutions for different eigenvalues.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -556,6 +560,13 @@ document.write(`
 <ol class="arabic simple" start="2">
 <li><p>Real eigenvalues <span class="math notranslate nohighlight">\(\lambda_1 &gt; 0 &gt; \lambda_2\)</span></p></li>
 </ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>  <span class="c1"># modify this!</span>
+</pre></div>
+</div>
+</div>
+</div>
 <ol class="arabic simple" start="3">
 <li><p>Real eigenvalues <span class="math notranslate nohighlight">\(0 &gt; \lambda_1 &gt; \lambda_2\)</span></p></li>
 </ol>
@@ -578,7 +589,7 @@ document.write(`
 <section id="nonlinear-odes">
 <h2>2. Nonlinear ODEs<a class="headerlink" href="#nonlinear-odes" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p>Implement a nonlinear system, such as a pendulum with friction <span class="math notranslate nohighlight">\(\mu\)</span>:</p></li>
+<li><p>Implement a nonlinear system, such as a pendulum with length <span class="math notranslate nohighlight">\(l\)</span>, mass <span class="math notranslate nohighlight">\(m\)</span>, friction <span class="math notranslate nohighlight">\(\mu\)</span> and gravity constant <span class="math notranslate nohighlight">\(g\)</span>. The state variables are the angle <span class="math notranslate nohighlight">\(\theta\)</span> and the angular velocity <span class="math notranslate nohighlight">\(\omega\)</span>.</p></li>
 </ol>
 <div class="math notranslate nohighlight">
 \[ \frac{d\theta}{dt} = \omega \]</div>
@@ -586,9 +597,9 @@ document.write(`
 \[ ml^2 \frac{d\omega}{dt} = - \mu \omega - mgl \sin \theta \]</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pendulum</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="mf">9.8</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pendulum</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="mf">9.8</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;pendulum dynamics</span>
-<span class="sd">    m:mass, l:length, mu:damping, g:gravity&quot;&quot;&quot;</span>
+<span class="sd">    m:mass, l:length, mu:friction, g:gravity&quot;&quot;&quot;</span>
     
 </pre></div>
 </div>
@@ -638,7 +649,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">3</span>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">3</span>
     <span class="n">y</span> <span class="o">=</span> <span class="n">odeint</span><span class="p">(</span><span class="n">fhn</span><span class="p">,</span> <span class="o">...</span>
                        <span class="o">^</span>
 <span class="ne">SyntaxError</span>: incomplete input

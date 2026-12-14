@@ -24,7 +24,7 @@ y = odeint(fhn, ...
 ------------------
 
 
-[0;36m  Cell [0;32mIn[7], line 3[0;36m[0m
+[0;36m  Cell [0;32mIn[8], line 3[0;36m[0m
 [0;31m    y = odeint(fhn, ...[0m
 [0m                       ^[0m
 [0;31mSyntaxError[0m[0;31m:[0m incomplete input
